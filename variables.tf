@@ -9,8 +9,9 @@ variable "proxmox_target_node" {
 }
 
 variable "container_root_password" {
-  description = "Password to set on the container."
+  description = "Password to set on the container. Optional: leave unset for SSH-key-only access (the default pattern for gdlan stacks)."
   sensitive   = true
+  default     = null
 }
 
 variable "create_ssh_keys" {
