@@ -25,6 +25,12 @@ resource "tls_private_key" "default" {
 resource "proxmox_lxc" "default" {
   target_node = var.proxmox_target_node
 
+  lifecycle {
+    # The API normalizes trailing newlines in description, causing a
+    # perpetual diff against the join() above.
+    ignore_changes = [description]
+  }
+
   description = join("\n\n", [local.description, local.traefik_labels])
 
   hostname             = local.hostname
