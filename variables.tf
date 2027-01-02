@@ -23,6 +23,7 @@ variable "ssh_public_keys" {
   description = "List of public SSH keys that will be used to access the container."
   type        = list(string)
   default     = []
+  ephemeral   = true # allows passing an ephemeral Infisical secret value
 }
 
 variable "os_template" {
